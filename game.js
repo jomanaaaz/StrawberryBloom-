@@ -5,6 +5,8 @@ const strawberry = new Image();
 strawberry.src = "assets/strawberry.png";
 const walkImage = new Image();
 walkImage.src = "assets/strawberry-walk.png";
+const danceImage = new Image();
+danceImage.src = "assets/strawberry-dance.png";
 const berryImage = new Image();
 berryImage.src = "assets/berry.png";
 const tulip = new Image();
@@ -12,10 +14,10 @@ tulip.src = "assets/tulip.png";
 let x = 100;
 let y = 300;
 let velocityY = 0;
-let gravity = 0.5;
+let gravity = 0.32;
 let moveRight = false;
 let moveLeft = false;
-let speed = 4;
+let speed = 6;
 let facingRight = true;
 let walkTime = 0;
 let bounce = 0;
@@ -68,7 +70,38 @@ strawberry.onload = function() {
 };
     ctx.drawImage(strawberry, x, y, 80, 100);
 };
+const leftBtn = document.getElementById("leftBtn");
+const rightBtn = document.getElementById("rightBtn");
+const jumpBtn = document.getElementById("jumpBtn");
 
+leftBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    leftBtn.setPointerCapture(e.pointerId);
+    moveLeft = true;
+});
+
+rightBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    rightBtn.setPointerCapture(e.pointerId);
+    moveRight = true;
+});
+
+["pointerup", "pointercancel", "lostpointercapture"].forEach(type => {
+    leftBtn.addEventListener(type, () => {
+        moveLeft = false;
+    });
+
+    rightBtn.addEventListener(type, () => {
+        moveRight = false;
+    });
+});
+
+jumpBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    if (velocityY === 0) {
+        velocityY = -8.5;
+    }
+});
 document.addEventListener("keydown", function(event) {
 
     if (event.key === "ArrowRight") {
@@ -79,7 +112,7 @@ document.addEventListener("keydown", function(event) {
        	moveLeft = true;
     }
 if (event.code === "Space" && velocityY === 0) {
-    velocityY = -15;
+    velocityY = -8.5;
 }
     ctx.clearRect(0, 0, 800, 450);
    
@@ -348,25 +381,41 @@ if ((moveRight || moveLeft) && velocityY === 0 &&
     );
 
 } else {
-    ctx.drawImage(strawberry, 0, 0, 80, 100);
+    ctx.drawImage(strawberry, -10, 0, 100, 100);
 }
 
 ctx.restore();
 if (score === 3) {
+    const time = performance.now();
+
     ctx.fillStyle = "rgba(255, 230, 240, 0.95)";
     ctx.fillRect(0, 0, 800, 450);
 
     ctx.textAlign = "center";
+    ctx.fillStyle = "#d94f70";
+    ctx.font = "bold 42px Arial";
+    ctx.fillText("Level Complete!", 400, 75);
+
+    ctx.font = "22px Arial";
+    ctx.fillText("You collected all the strawberries!", 400, 115);
+
+    if (danceImage.complete && danceImage.naturalWidth > 0) {
+        const frame = Math.floor(time / 130) % 8;
+        const fw = danceImage.width / 8;
+        const fh = danceImage.height;
+
+        const danceX = 400 + Math.sin(time / 600) * 85;
+
+       ctx.drawImage(
+    danceImage,
+    frame * fw + 8, fh * 0.26, fw - 16, fh * 0.45,
+    danceX - 65, 155, 130, 220
+);
+    }
 
     ctx.fillStyle = "#d94f70";
-    ctx.font = "bold 45px Arial";
-    ctx.fillText("Level Complete!", 400, 170);
-
-    ctx.font = "25px Arial";
-    ctx.fillText("You collected all the strawberries!", 400, 230);
-
-    ctx.font = "40px Arial";
-    ctx.fillText("🍓 🍓 🍓", 400, 290);
+    ctx.font = "italic 22px Arial";
+    ctx.fillText("You made the garden bloom!", 400, 410);
 
     ctx.textAlign = "left";
 }

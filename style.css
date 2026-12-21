@@ -9,4 +9,69 @@ canvas {
     background: linear-gradient(#dff4ff, #fff0e5);
     border: 5px solid #f5b5cc;
     border-radius: 20px;
+} 
+
+#controls {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 800px;
+    margin: 20px auto;
+    touch-action: none;
+}
+
+.direction-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+#controls button {
+    background: #f6b5cc;
+    color: #934363;
+    border: 3px solid #e99ab7;
+    border-radius: 20px;
+    padding: 15px 22px;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #d98eab;
+    touch-action: none;
+    user-select: none;
+}
+
+#controls button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+#jumpBtn {
+    background: #c4e8a5 !important;
+    border-color: #96c98b !important;
+    color: #467344 !important;
+}
+
+.instructions {
+    color: #934363;
+    font-size: 14px;
+}
+
+#game {
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+#controls {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#controls button {
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
 }
